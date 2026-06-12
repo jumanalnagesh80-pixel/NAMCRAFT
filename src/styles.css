@@ -1,0 +1,116 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-neon: var(--neon);
+  --color-magenta: var(--magenta);
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.12 0.02 270);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.16 0.025 270);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.16 0.025 270);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.92 0.21 100);            /* electric yellow */
+  --primary-foreground: oklch(0.12 0.02 270);
+  --secondary: oklch(0.22 0.04 270);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.22 0.03 270);
+  --muted-foreground: oklch(0.72 0.02 270);
+  --accent: oklch(0.7 0.28 350);              /* hot magenta */
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.65 0.25 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.25 0.03 270);
+  --input: oklch(0.22 0.03 270);
+  --ring: oklch(0.92 0.21 100);
+  --neon: oklch(0.85 0.25 145);               /* lime */
+  --magenta: oklch(0.7 0.28 350);
+
+  --gradient-hero: linear-gradient(135deg, oklch(0.92 0.21 100) 0%, oklch(0.7 0.28 350) 50%, oklch(0.6 0.22 280) 100%);
+  --gradient-radial: radial-gradient(circle at 20% 20%, oklch(0.7 0.28 350 / 0.35), transparent 50%),
+                     radial-gradient(circle at 80% 80%, oklch(0.92 0.21 100 / 0.25), transparent 50%);
+  --shadow-glow: 0 0 60px oklch(0.92 0.21 100 / 0.4);
+  --shadow-magenta: 0 20px 60px -10px oklch(0.7 0.28 350 / 0.5);
+  --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; line-height: 0.9; }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-gradient-hero { background: var(--gradient-hero); }
+  .bg-radial-glow { background-image: var(--gradient-radial); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-magenta { box-shadow: var(--shadow-magenta); }
+  .text-stroke {
+    -webkit-text-stroke: 2px var(--color-foreground);
+    color: transparent;
+  }
+  .grain::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: var(--noise);
+    opacity: 0.08;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+  }
+  .marquee {
+    animation: marquee 30s linear infinite;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .float-slow { animation: float 6s ease-in-out infinite; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+  }
+}
